@@ -1,0 +1,316 @@
+
+<h2 class="sr-only">Global TowerCo M&A Analytics Dashboard showing deal trends, regional breakdown, and key transactions from 2012 to 2026.</h2>
+
+<style>
+  .db-wrap { font-family: var(--font-sans); padding: 0 0 2rem; }
+  .db-header { border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  .db-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 2px; }
+  .db-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .kpi-label { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .6px; margin: 0 0 6px; }
+  .kpi-val { font-size: 24px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .kpi-sub { font-size: 11px; color: var(--color-text-secondary); margin: 4px 0 0; }
+  .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .chart-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; }
+  .chart-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 12px; }
+  .chart-wrap { position: relative; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 11px; color: var(--color-text-secondary); }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .legend-sq { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .tab-row { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tab { font-size: 12px; padding: 4px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); cursor: pointer; background: transparent; color: var(--color-text-secondary); }
+  .tab.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: transparent; }
+  .deals-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .deals-table th { text-align: left; padding: 6px 8px; color: var(--color-text-secondary); font-weight: 400; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
+  .deals-table td { padding: 7px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+  .deals-table tr:last-child td { border-bottom: none; }
+  .region-badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 500; }
+  .r-apac { background: #E6F1FB; color: #185FA5; }
+  .r-europe { background: #E1F5EE; color: #0F6E56; }
+  .r-cala { background: #FAEEDA; color: #854F0B; }
+  .r-mena { background: #FCEBEB; color: #A32D2D; }
+  .r-ssa { background: #EEEDFE; color: #534AB7; }
+  .bar-h { height: 20px; border-radius: 3px; display: flex; align-items: center; padding-left: 6px; font-size: 11px; color: #fff; margin-bottom: 6px; min-width: 30px; transition: width .5s ease; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .bar-label { font-size: 11px; color: var(--color-text-secondary); width: 68px; flex-shrink: 0; text-align: right; }
+  .bar-val { font-size: 11px; color: var(--color-text-secondary); width: 40px; flex-shrink: 0; }
+  .full-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; margin-bottom: 12px; }
+  .trend-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500; }
+  .t-up { background: #EAF3DE; color: #3B6D11; }
+  .t-dn { background: #FCEBEB; color: #A32D2D; }
+  .t-neu { background: #F1EFE8; color: #5F5E5A; }
+</style>
+
+<div class="db-wrap">
+  <div class="db-header">
+    <p class="db-title">Global TowerCo M&A Intelligence Dashboard</p>
+    <p class="db-sub">290+ transactions · 2007–2026 · Source: TowerXchange database + post-May 2024 public data</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <p class="kpi-label">Total deals tracked</p>
+      <p class="kpi-val">291</p>
+      <p class="kpi-sub">2007 – May 2026</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">Disclosed deal value</p>
+      <p class="kpi-val">$150B+</p>
+      <p class="kpi-sub">Cumulative across all regions</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">APAC deal count</p>
+      <p class="kpi-val">67</p>
+      <p class="kpi-sub">23% of global activity</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">APAC towers transacted</p>
+      <p class="kpi-val">~2.2M</p>
+      <p class="kpi-sub">incl. China Tower 2018 IPO</p>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <p class="chart-title">Annual deal volume — global</p>
+      <div class="legend">
+        <span><span class="legend-sq" style="background:#378ADD"></span>Deal count</span>
+        <span><span class="legend-sq" style="background:#EF9F27"></span>Deal value ($B)</span>
+      </div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="yearChart" role="img" aria-label="Bar and line chart showing annual TowerCo deal count and value from 2012 to 2024. Peak deal count was 2022 with 34 deals; peak value was 2021 at ~$33.8B.">Annual deal volume data from 2012 to 2024.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Deal value by region ($B)</p>
+      <div class="legend">
+        <span><span class="legend-sq" style="background:#378ADD"></span>Europe</span>
+        <span><span class="legend-sq" style="background:#1D9E75"></span>APAC</span>
+        <span><span class="legend-sq" style="background:#EF9F27"></span>CALA</span>
+        <span><span class="legend-sq" style="background:#E24B4A"></span>SSA</span>
+        <span><span class="legend-sq" style="background:#D4537E"></span>MENA</span>
+      </div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="regionPie" role="img" aria-label="Donut chart showing deal value by region. Europe leads at 47%, APAC 20%, CALA 12%, SSA 10%, MENA 2%.">Regional deal value distribution.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <p class="chart-title">APAC deal activity by country — deal count</p>
+      <div id="apacBars" style="margin-top:4px;padding-right:8px"></div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Deal structure breakdown — all regions</p>
+      <div class="chart-wrap" style="height:230px">
+        <canvas id="structureChart" role="img" aria-label="Horizontal bar chart showing deal structure types. Sale and Leaseback leads with 137 deals, followed by Company acquisition with 54.">Deal structure types by count.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <p class="chart-title" style="margin:0">Landmark deals</p>
+      <div class="tab-row" style="margin:0">
+        <button class="tab active" onclick="filterDeals('all',this)">All regions</button>
+        <button class="tab" onclick="filterDeals('APAC',this)">APAC only</button>
+        <button class="tab" onclick="filterDeals('post24',this)">Post May-24</button>
+      </div>
+    </div>
+    <table class="deals-table" id="dealsTable">
+      <thead><tr>
+        <th>Year</th><th>Region</th><th>Country</th><th>Seller</th><th>Buyer</th><th>Towers</th><th>Value</th><th>Structure</th>
+      </tr></thead>
+      <tbody id="dealsTbody"></tbody>
+    </table>
+  </div>
+
+  <div class="full-card">
+    <p class="chart-title" style="margin-bottom:14px">Key market signals — 2025/2026 outlook</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">APAC M&A pace</span>
+          <span class="trend-tag t-dn">↓ Cooling</span>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0">Post-2022 peak, deals shifted from mega-transactions to smaller value-driven acquisitions. Higher cost of capital is the primary drag.</p>
+      </div>
+      <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">Independent TowerCo share</span>
+          <span class="trend-tag t-up">↑ Growing</span>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0">Independent TowerCos held 31.6% of APAC market in 2024, growing at 7.15% CAGR through 2030. Indonesia independents already at 52.4% share.</p>
+      </div>
+      <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">Renewable energy at towers</span>
+          <span class="trend-tag t-up">↑ Accelerating</span>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0">Renewable-powered sites growing at 16.7% CAGR in APAC. Power is 30–55% of tower OpEx; solar-hybrid cuts diesel exposure significantly.</p>
+      </div>
+      <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">5G site density demand</span>
+          <span class="trend-tag t-up">↑ Rising</span>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0">5G requires up to 5× more sites/km² than 4G. APAC tower count forecast to grow from 6.1M (2024) to 7.7M by 2035 at 1.8% CAGR.</p>
+      </div>
+      <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">Edge compute at sites</span>
+          <span class="trend-tag t-neu">→ Emerging</span>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0">Hyperscalers and telcos targeting sub-10ms latency are evaluating tower sites for micro-data centers. TowerCos with fiber + power are best placed.</p>
+      </div>
+      <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:500;color:var(--color-text-primary)">Regulatory scrutiny</span>
+          <span class="trend-tag t-dn">↑ Increasing</span>
+        </div>
+        <p style="font-size:11px;color:var(--color-text-secondary);margin:0">5 of 12 global TowerCo M&As in 2024 approved under conditions. Tower assets increasingly classified as critical national infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const tc = isDark ? '#c2c0b6' : '#3d3d3a';
+const tcs = isDark ? '#888780' : '#73726c';
+const gridC = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
+
+Chart.defaults.color = tc;
+Chart.defaults.borderColor = gridC;
+Chart.defaults.font.family = '"Anthropic Sans", sans-serif';
+Chart.defaults.font.size = 11;
+
+const years = [2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const dealCounts = [20,16,16,16,27,22,20,23,20,32,34,21,4];
+const dealValues = [2.7,8.0,5.8,6.1,4.4,4.2,10.8,12.0,18.6,33.8,28.4,6.0,3.6];
+
+new Chart(document.getElementById('yearChart'), {
+  type: 'bar',
+  data: {
+    labels: years,
+    datasets: [
+      { label: 'Deal count', data: dealCounts, backgroundColor: '#378ADD', borderRadius: 3, yAxisID: 'y', borderSkipped: false },
+      { label: 'Value ($B)', data: dealValues, type: 'line', borderColor: '#EF9F27', backgroundColor: 'transparent', pointBackgroundColor: '#EF9F27', pointRadius: 3, tension: 0.3, yAxisID: 'y2', borderDash: [4,3] }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: gridC }, ticks: { color: tcs, maxRotation: 0 } },
+      y: { grid: { color: gridC }, ticks: { color: tcs }, title: { display: true, text: 'Deals', color: tcs, font: { size: 10 } } },
+      y2: { position: 'right', grid: { display: false }, ticks: { color: '#BA7517', callback: v => '$'+v+'B' }, title: { display: true, text: 'Value', color: '#BA7517', font: { size: 10 } } }
+    }
+  }
+});
+
+new Chart(document.getElementById('regionPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Europe', 'APAC', 'CALA', 'SSA', 'MENA'],
+    datasets: [{
+      data: [70.6, 30.3, 18.6, 14.6, 3.4],
+      backgroundColor: ['#378ADD','#1D9E75','#EF9F27','#7F77DD','#D4537E'],
+      borderWidth: 2,
+      borderColor: isDark ? '#1a1a18' : '#fff',
+      hoverOffset: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '62%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: $${ctx.raw}B` } }
+    }
+  }
+});
+
+new Chart(document.getElementById('structureChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Sale & Leaseback', 'Company acquisition', 'Portfolio acquisition', 'Stake sale', 'IPO / listing', 'Merger'],
+    datasets: [{ data: [137, 54, 25, 18, 8, 5], backgroundColor: ['#378ADD','#1D9E75','#EF9F27','#7F77DD','#D4537E','#639922'], borderRadius: 3, borderSkipped: false }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: gridC }, ticks: { color: tcs } },
+      y: { grid: { display: false }, ticks: { color: tc, font: { size: 11 } } }
+    }
+  }
+});
+
+const apacData = [
+  { country: 'Indonesia', deals: 25, color: '#378ADD' },
+  { country: 'Philippines', deals: 9, color: '#1D9E75' },
+  { country: 'India', deals: 7, color: '#EF9F27' },
+  { country: 'Australia', deals: 4, color: '#7F77DD' },
+  { country: 'Malaysia', deals: 4, color: '#D4537E' },
+  { country: 'New Zealand', deals: 3, color: '#639922' },
+  { country: 'Japan', deals: 2, color: '#D85A30' },
+  { country: 'Thailand', deals: 2, color: '#BA7517' },
+];
+const maxD = 25;
+const barsDiv = document.getElementById('apacBars');
+apacData.forEach(d => {
+  const pct = Math.round((d.deals / maxD) * 100);
+  barsDiv.innerHTML += `<div class="bar-row">
+    <span class="bar-label">${d.country}</span>
+    <div style="flex:1">
+      <div class="bar-h" style="width:${pct}%;background:${d.color}">${d.deals > 3 ? d.deals+' deals' : ''}</div>
+    </div>
+    <span class="bar-val">${d.deals}</span>
+  </div>`;
+});
+
+const allDeals = [
+  { year:2024, region:'APAC', country:'India', seller:'American Tower', buyer:'Brookfield / DIT', towers:'78,300', value:'$2.50B', struct:'Company acquisition', tag:'apac' },
+  { year:2024, region:'Europe', country:'Ireland', seller:'Cellnex Ireland', buyer:'Phoenix Tower Intl', towers:'1,900', value:'$1.06B', struct:'Portfolio acquisition', tag:'all' },
+  { year:2024, region:'MENA', country:'Saudi Arabia', seller:'STC / GLIC', buyer:'TAWAL + PIF', towers:'30,000', value:'$5.85B EV', struct:'Merger', tag:'post24' },
+  { year:2024, region:'APAC', country:'Philippines', seller:'CREI Philippines', buyer:'Frontier Tower (KKR)', towers:'400+', value:'N/D', struct:'Company acquisition', tag:'post24 apac' },
+  { year:2024, region:'APAC', country:'Philippines', seller:'PhilTower-MIDC', buyer:'Merged entity', towers:'3,500', value:'N/D', struct:'Merger', tag:'post24 apac' },
+  { year:2024, region:'APAC', country:'Japan', seller:'JTOWER', buyer:'DigitalBridge', towers:'N/D', value:'N/D', struct:'Company acquisition', tag:'post24 apac' },
+  { year:2023, region:'MENA', country:'Multi-country', seller:'Ooredoo', buyer:'TASC Towers (Zain)', towers:'19,900', value:'$1.70B', struct:'Merger', tag:'all' },
+  { year:2023, region:'Europe', country:'Bulgaria/Croatia/Slovenia', seller:'United Group', buyer:'TAWAL', towers:'4,800', value:'$1.33B', struct:'Sale & Leaseback', tag:'all' },
+  { year:2023, region:'APAC', country:'Philippines', seller:'Smart', buyer:'Frontier Tower Associates', towers:'1,012', value:'$220M', struct:'Sale & Leaseback', tag:'apac' },
+  { year:2022, region:'Europe', country:'Germany & Austria', seller:'Deutsche Telekom', buyer:'Brookfield & DigitalBridge', towers:'40,500', value:'$9.73B', struct:'Stake sale 51%', tag:'all' },
+  { year:2022, region:'Europe', country:'Multi-European', seller:'Vodafone (Vantage)', buyer:'KKR & GIP, PIF', towers:'45,900', value:'$3.49B', struct:'Stake sale 81.7%', tag:'all' },
+  { year:2022, region:'APAC', country:'Philippines', seller:'Globe', buyer:'Frontier Tower Associates', towers:'3,539', value:'$810M', struct:'Sale & Leaseback', tag:'apac' },
+  { year:2022, region:'APAC', country:'Philippines', seller:'PLDT', buyer:'EDOTCO', towers:'2,973', value:'$799M', struct:'Sale & Leaseback', tag:'apac' },
+  { year:2022, region:'APAC', country:'New Zealand', seller:'2Degrees', buyer:'Connexa', towers:'1,124', value:'$1.08B', struct:'Sale & Leaseback', tag:'all' },
+  { year:2021, region:'APAC', country:'Indonesia', seller:'STP Tower', buyer:'Protelindo', towers:'6,700', value:'$1.17B', struct:'Company acquisition', tag:'apac' },
+  { year:2021, region:'APAC', country:'Indonesia', seller:'Indosat Ooredoo', buyer:'EdgePoint Infrastructure', towers:'4,247', value:'$750M', struct:'Sale & Leaseback', tag:'apac' },
+  { year:2020, region:'Europe', country:'Multi-European', seller:'Hutchison', buyer:'Cellnex', towers:'24,600', value:'$10.90B', struct:'Sale & Leaseback', tag:'all' },
+];
+
+const regionClass = { APAC:'r-apac', Europe:'r-europe', CALA:'r-cala', MENA:'r-mena', SSA:'r-ssa' };
+
+function filterDeals(filter, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const tbody = document.getElementById('dealsTbody');
+  const filtered = filter === 'all' ? allDeals
+    : filter === 'APAC' ? allDeals.filter(d => d.tag.includes('apac'))
+    : allDeals.filter(d => d.tag.includes('post24'));
+  tbody.innerHTML = filtered.map(d => `<tr>
+    <td>${d.year}</td>
+    <td><span class="region-badge ${regionClass[d.region]||'r-ssa'}">${d.region}</span></td>
+    <td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.country}</td>
+    <td style="color:var(--color-text-secondary)">${d.seller}</td>
+    <td>${d.buyer}</td>
+    <td style="text-align:right">${d.towers}</td>
+    <td style="text-align:right;font-weight:500">${d.value}</td>
+    <td style="color:var(--color-text-secondary)">${d.struct}</td>
+  </tr>`).join('');
+}
+filterDeals('all', document.querySelector('.tab.active'));
+</script>
